@@ -1,0 +1,13 @@
+package com.library.libraryProject.repository;
+
+import com.library.libraryProject.model.Book;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface BookRepository extends JpaRepository<Book, Long> {
+    Optional<Book> findByExternalId(String externalId);
+    Optional<Book> findByIsbn(String isbn);
+    List<Book> findByPublicDomainTrue();
+    List<Book> findByTitleContainingIgnoreCaseOrAuthorContainingIgnoreCase(String title, String author);
+}
