@@ -12,4 +12,5 @@ public interface UserBookRepository extends JpaRepository<UserBook, Long> {
     Optional<UserBook> findByUserIdAndBookId(Long userId, Long bookId);
     boolean existsByUserIdAndBookId(Long userId, Long bookId);
     long countByUserIdAndStatus(Long userId, ReadingStatus status);
+    List<UserBook> findByUserId(Long userId); //Returns every book in a user library, whatever the status is
 }
